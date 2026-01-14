@@ -1,0 +1,31 @@
+1. Scenario: Weekly Test Scores
+This dataset tracks the performance of 5 students across 3 core subjects: Math, Science, and History.
+
+Plan the 2D Array Structure
+Each Row represents: A single Student.
+
+Each Column represents: A specific Subject score (Column 0: Math, Column 1: Science, Column 2: History).
+
+2D ARRAY:
+# places: [Math, Science, History]
+test_scores = [
+    [85, 92, 88],  # Student 0 (Alice)
+    [78, 81, 85],  # Student 1 (Bob)
+    [95, 99, 92],  # Student 2 (Charlie)
+    [88, 70, 80],  # Student 3 (David)
+    [92, 85, 91]   # Student 4 (Eve)
+
+
+Pseudocode
+// 1. Access: Display Student 2's Science score (Row 2, Column 1)
+DISPLAY test_scores[2][1]
+
+// 2. Update: Change Student 3's Science score to 85
+SET test_scores[3][1] TO 85
+
+// 3. Summarize: Calculate the total points for the first student (Row 0)
+SET total TO test_scores[0][0] + test_scores[0][1] + test_scores[0][2]
+Reflection:
+I chose the test scores dataset because it represents a common relationship where Variable (a student) owns multiple related attributes (scores).
+A 2D array is ideal here because it allows us to maintain the "groupings" of a student's data while still being able to compare across categories such as finding the highest score in a specific subject.
+This structure makes the data much more easier to go through for grading or analysing thier stats compared to keeping several separate lists.
