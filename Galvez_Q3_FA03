@@ -1,0 +1,39 @@
+It is a nested loop: 
+// Dataset: Each row is a student [Math, Science, History]
+SET test_scores TO [[85, 92, 88], [78, 81, 85], [95, 99, 92], [88, 70, 80], [92, 85, 91]]
+SET student_names TO ["Alice", "Bob", "Charlie", "David", "Eve"]
+
+// Loop through each row (Student)
+FOR i FROM 0 TO length of test_scores - 1:
+    SET current_row TO test_scores[i]
+    SET row_total TO 0
+    
+    // Calculate total for the row
+    FOR EACH score IN current_row:
+        row_total = row_total + score
+    END FOR
+    
+    SET row_average TO row_total / length of current_row
+    
+    // Display results clearly
+    PRINT student_names[i] + "'s Scores: " + current_row
+    PRINT "Total: " + row_total + " | Average: " + row_average
+    PRINT "-----------------------------------"
+END FOR
+Finding the highest scores: 
+SET max_score TO test_scores[0][0]
+
+FOR EACH row IN test_scores:
+    FOR EACH score IN row:
+        IF score > max_score THEN
+            SET max_score TO score
+        END IF
+    END FOR
+END FOR
+
+PRINT "The highest score in the class was: " + max_score
+Explanation:
+Using an array helped me analyze the data because it kept all of a student’s related scores "packaged" together,
+allowing me to run the same calculation logic on every student automatically using a loop. 
+The easiest part was calculating the total and average, as I just had to sum the inner list.
+The most challenging part was keeping track of the indices (the [i] and [j]) to ensure I was accessing the correct student and the correct subject at the right time.
