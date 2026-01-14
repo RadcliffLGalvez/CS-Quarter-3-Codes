@@ -1,0 +1,29 @@
+SET names TO ["Me", "Lia", "Jake"]
+SET days TO ["Mon", "Tue", "Wed", "Thu", "Fri"]
+SET steps TO [
+    [4500, 5200, 4800, 5000, 5300],
+    [4000, 4100, 3900, 4200, 4600],
+    [6000, 5800, 5900, 6100, 6200]
+]
+
+SET daily_totals TO []
+SET max_daily_total TO 0
+SET best_day TO ""
+
+FOR col FROM 0 TO length of steps[0] - 1:
+    SET column_sum TO 0
+    
+    FOR row FROM 0 TO length of steps - 1:
+        column_sum = column_sum + steps[row][col]
+    END FOR
+    
+    PRINT "Total steps for " + days[col] + ": " + column_sum
+    
+    IF column_sum > max_daily_total THEN
+        max_daily_total = column_sum
+        best_day = days[col]
+    END IF
+END FOR
+
+PRINT "_"
+PRINT "The most active day overall was: " + best_day + " (" + max_daily_total + " steps)"
