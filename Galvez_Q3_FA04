@@ -1,0 +1,36 @@
+// Dataset: Rows = People, Columns = Daily Steps
+SET names TO ["Me", "Lia", "Jake"]
+SET steps TO [
+    [4500, 5200, 4800, 5000, 5300],
+    [4000, 4100, 3900, 4200, 4600],
+    [6000, 5800, 5900, 6100, 6200]
+]
+
+SET totals TO [] // Array to store the sum for each person
+
+FOR i FROM 0 TO length of steps - 1:
+    SET sum TO 0
+    FOR EACH daily_step IN steps[i]:
+        sum = sum + daily_step
+    END FOR
+    APPEND sum TO totals
+    PRINT names[i] + "'s Total Steps: " + sum
+END FOR
+
+SET max_total TO totals[0]
+SET min_total TO totals[0]
+SET winner_name TO names[0]
+
+FOR i FROM 0 TO length of totals - 1:
+    IF totals[i] > max_total THEN
+        SET max_total TO totals[i]
+        SET winner_name TO names[i]
+    END IF
+    IF totals[i] < min_total THEN
+        SET min_total TO totals[i]
+    END IF
+END FOR
+
+PRINT "_"
+PRINT "The Top Performer is: " + winner_name + " with " + max_total + " steps!"
+PRINT "Difference between Highest and Lowest: " + (max_total - min_total)
