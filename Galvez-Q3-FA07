@@ -1,0 +1,33 @@
+step_counts = [
+    [5000, 7500, 6200, 8000, 5500],  # Peppa Pig #person 1
+    [12000, 11000, 15000, 13000, 14000], # Karl Lemuel #person 2
+    [3000, 4000, 3500, 5000, 4500]   # Kobe Sasuman #person 3
+]
+
+all_values = []
+
+print("Summary Report:")
+print("-" * 20)
+
+for i, person_steps in enumerate(step_counts):
+    
+    print(f"Person {i+1} Daily Steps: {person_steps}")
+    
+    
+    total = sum(person_steps)
+    average = total / len(person_steps)
+    
+    print(f"Total Steps: {total}")
+    print(f"Average Steps: {average}")
+    print("-" * 20)
+    
+    
+    all_values.extend(person_steps)
+
+
+print(f"Highest steps recorded in dataset: {max(all_values)}")
+
+Using a 2D array helped me analyze the data more easily because it kept related information grouped together, 
+allowing me to use loops to perform the same calculation on multiple sets of data instantly. 
+Summarizing the data was straightforward because Python’s built-in functions like sum() and len() making math operations on rows efficient. 
+The most difficult part I encountered was ensuring I correctly accessed the nested lists, but once the structure was clear finding the overall maximum value becamse as simple as cooking.
